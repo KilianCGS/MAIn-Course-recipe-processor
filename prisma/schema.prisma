@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Recipe {
+  id              String   @id
+  slug            String   @unique
+  name            String
+  category        String?
+  area            String?
+  instructions    String
+  ingredients     Json
+  ingredientNames Json
+  searchText      String
+  tags            String?
+  sourceUrl       String?
+  thumbnail       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([name])
+}

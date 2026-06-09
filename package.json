@@ -1,0 +1,33 @@
+{
+  "name": "main-course",
+  "version": "1.0.0",
+  "description": "Carga recetas desde TheMealDB y almacena los datos transformados en SQLite.",
+  "main": "dist/index.js",
+  "scripts": {
+    "import": "ts-node src/index.ts",
+    "dev": "npm run import",
+    "test-flow": "ts-node src/test-flow.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "prepare": "npm run db:generate",
+    "test": "npm run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "prisma": "7.8.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.8.0",
+    "@prisma/client": "7.8.0",
+    "axios": "^1.17.0",
+    "dotenv": "^17.4.2"
+  }
+}
